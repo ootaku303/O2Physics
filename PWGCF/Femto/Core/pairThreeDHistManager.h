@@ -40,7 +40,7 @@ enum ThreeDHist {
   kQoutVsQsideVsQlongVsMtVsCentVsEventPlaneAngleVsQvector,
   // q in the event-plane frame (see femtomath::rotateToEventPlane):
   // q_x along Psi_EP (in-plane), q_y perpendicular to Psi_EP (out-of-plane), q_z = q_long (beam)
-  kQxVsQyVsQzVsMtVsCentVsEventPlaneAngle,
+  kQxVsQyVsQzVsMtVsCentVsEventPlaneAngleVsQvector,
   // reco-vs-mc-truth correlation (requires BOTH a reco pair and matched mc info)
   kTrueQoutVsQout,
   kTrueQsideVsQside,
@@ -62,7 +62,7 @@ constexpr std::array<histmanager::HistInfo<ThreeDHist>, kThreeDHistogramLast>
      {kQlong, o2::framework::HistType::kTH1F, "hQlong", "q_{long} in LCMS; q_{long} (GeV/#it{c}); Entries"},
      {kQoutVsQsideVsQlong, o2::framework::HistType::kCompactTHnSparseF, "hQoutQsideQlong", "Bertsch-Pratt 3D; q_{out} (GeV/#it{c}); q_{side} (GeV/#it{c}); q_{long} (GeV/#it{c})"},
      {kQoutVsQsideVsQlongVsMtVsCentVsEventPlaneAngleVsQvector, o2::framework::HistType::kCompactTHnSparseF, "hQoutVsQsideVsQlongVsMtVsCentVsEventPlaneAngleVsQvector", "Event shape enginering; q_{out} (GeV/#it{c}); q_{side} (GeV/#it{c}); q_{long} (GeV/#it{c}); m_{T} (GeV/#it{c}^{2}); centrality (%); #varphi_{pair} - #Psi_{EP}; q-vector;"},
-     {kQxVsQyVsQzVsMtVsCentVsEventPlaneAngle, o2::framework::HistType::kCompactTHnSparseF, "hQxVsQyVsQzVsMtVsCentVsEventPlaneAngle", "Event shape enginering, q in the event-plane frame; q_{x}^{EP} (in-plane) (GeV/#it{c}); q_{y}^{EP} (out-of-plane) (GeV/#it{c}); q_{z} = q_{long} (GeV/#it{c}); m_{T} (GeV/#it{c}^{2}); centrality (%); #varphi_{pair} - #Psi_{EP};"},
+     {kQxVsQyVsQzVsMtVsCentVsEventPlaneAngleVsQvector, o2::framework::HistType::kCompactTHnSparseF, "hQxVsQyVsQzVsMtVsCentVsEventPlaneAngleVsQvector", "Event shape enginering, q in the event-plane frame; q_{x}^{EP} (in-plane) (GeV/#it{c}); q_{y}^{EP} (out-of-plane) (GeV/#it{c}); q_{z} = q_{long} (GeV/#it{c}); m_{T} (GeV/#it{c}^{2}); centrality (%); #varphi_{pair} - #Psi_{EP}; q-vector;"},
      {kTrueQoutVsQout, o2::framework::HistType::kTH2F, "hTrueQoutVsQout", "q_{out,True} vs q_{out}; q_{out,True} (GeV/#it{c}); q_{out} (GeV/#it{c})"},
      {kTrueQsideVsQside, o2::framework::HistType::kTH2F, "hTrueQsideVsQside", "q_{side,True} vs q_{side}; q_{side,True} (GeV/#it{c}); q_{side} (GeV/#it{c})"},
      {kTrueQlongVsQlong, o2::framework::HistType::kTH2F, "hTrueQlongVsQlong", "q_{long,True} vs q_{long}; q_{long,True} (GeV/#it{c}); q_{long} (GeV/#it{c})"},
@@ -104,7 +104,7 @@ class PairThreeDHistManager
       mHistogramRegistry->add(analysisDir + getHistNameV2(kQoutVsQsideVsQlongVsMtVsCentVsEventPlaneAngleVsQvector, ThreeDHistTable), getHistDesc(kQoutVsQsideVsQlongVsMtVsCentVsEventPlaneAngleVsQvector, ThreeDHistTable), getHistType(kQoutVsQsideVsQlongVsMtVsCentVsEventPlaneAngleVsQvector, ThreeDHistTable), {ConfPairBinning.qout, ConfPairBinning.qside, ConfPairBinning.qlong, ConfPairBinning.mt, ConfPairBinning.centrality, ConfPairBinning.eventPlaneAngle, ConfPairBinning.qvector});
     }
     if (mPlotEventShapeEpRotated) {
-      mHistogramRegistry->add(analysisDir + getHistNameV2(kQxVsQyVsQzVsMtVsCentVsEventPlaneAngle, ThreeDHistTable), getHistDesc(kQxVsQyVsQzVsMtVsCentVsEventPlaneAngle, ThreeDHistTable), getHistType(kQxVsQyVsQzVsMtVsCentVsEventPlaneAngle, ThreeDHistTable), {ConfPairBinning.qout, ConfPairBinning.qside, ConfPairBinning.qlong, ConfPairBinning.mt, ConfPairBinning.centrality, ConfPairBinning.eventPlaneAngle});
+      mHistogramRegistry->add(analysisDir + getHistNameV2(kQxVsQyVsQzVsMtVsCentVsEventPlaneAngleVsQvector, ThreeDHistTable), getHistDesc(kQxVsQyVsQzVsMtVsCentVsEventPlaneAngleVsQvector, ThreeDHistTable), getHistType(kQxVsQyVsQzVsMtVsCentVsEventPlaneAngleVsQvector, ThreeDHistTable), {ConfPairBinning.qout, ConfPairBinning.qside, ConfPairBinning.qlong, ConfPairBinning.mt, ConfPairBinning.centrality, ConfPairBinning.eventPlaneAngle, ConfPairBinning.qvector});
     }
   }
 
@@ -153,7 +153,7 @@ class PairThreeDHistManager
       mHistogramRegistry->fill(HIST(prefix) + HIST(AnalysisDir) + HIST(getHistName(kQoutVsQsideVsQlongVsMtVsCentVsEventPlaneAngleVsQvector, ThreeDHistTable)), qOut, qSide, qLong, mt, cent, pairPhiFromEventPlaneAngle, qvector);
     }
     if (mPlotEventShapeEpRotated) {
-      mHistogramRegistry->fill(HIST(prefix) + HIST(AnalysisDir) + HIST(getHistName(kQxVsQyVsQzVsMtVsCentVsEventPlaneAngle, ThreeDHistTable)), qxEp, qyEp, qLong, mt, cent, pairPhiFromEventPlaneAngle);
+      mHistogramRegistry->fill(HIST(prefix) + HIST(AnalysisDir) + HIST(getHistName(kQxVsQyVsQzVsMtVsCentVsEventPlaneAngleVsQvector, ThreeDHistTable)), qxEp, qyEp, qLong, mt, cent, pairPhiFromEventPlaneAngle, qvector);
     }
   }
 
